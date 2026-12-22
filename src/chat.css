@@ -1,0 +1,137 @@
+.callBody {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  flex: 1;
+}
+.callBody .grid {
+  min-width: 0;
+}
+.chatToggle {
+  position: relative;
+}
+.chatToggle[aria-expanded="true"] {
+  background: #faf9f4;
+  color: #17171a;
+}
+.chatToggle span {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  padding: 2px 6px;
+  font-size: 13px;
+  background: #ff6748;
+  color: #17171a;
+  border-radius: 16px;
+}
+.chatPanel {
+  width: clamp(305px, 28vw, 390px);
+  display: flex;
+  flex-direction: column;
+  background: #27272e;
+  border-radius: 20px;
+  margin: 16px 3vw 16px 0;
+  overflow: auto;
+}
+.chatHeading,
+.composer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+}
+.chatHeading h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.chatHeading button,
+.composer button {
+  padding: 9px;
+}
+.chatNote {
+  font-size: 14px;
+  color: #c7c7ce;
+  padding: 0 16px 10px;
+}
+.chatLog {
+  flex: 1;
+  min-height: 72px;
+  overflow: auto;
+  padding: 0 16px;
+}
+.chatEmpty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  color: #cacacf;
+  margin-top: 12%;
+}
+.bubble {
+  border-radius: 14px 14px 14px 3px;
+  padding: 10px 13px;
+  background: #393941;
+  margin: 9px 0;
+  max-width: 92%;
+  width: fit-content;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.bubble div {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ffb7a8;
+  margin-bottom: 5px;
+}
+.bubble time {
+  font-size: 12px;
+  font-weight: 400;
+  color: #dedde7;
+  margin-left: 5px;
+  white-space: nowrap;
+}
+.mine {
+  margin-left: auto;
+  background: #41405e;
+  border-radius: 14px 14px 3px 14px;
+}
+.mine div {
+  color: #dad3ff;
+}
+.composer {
+  gap: 8px;
+  background: #36363b;
+  border-radius: 16px;
+  margin: 12px;
+  padding: 9px;
+}
+.composer textarea {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  color: white;
+  font: inherit;
+  resize: none;
+  border: none;
+  padding: 5px;
+}
+.composer textarea::placeholder {
+  color: #c7c7ce;
+}
+.composer button:disabled {
+  opacity: 0.45;
+}
+@media (max-width: 760px) {
+  .chatPanel {
+    position: absolute;
+    inset: 8px;
+    margin: 0;
+    width: auto;
+    z-index: 2;
+  }
+  article footer button {
+    padding: 12px;
+  }
+  article footer {
+    gap: 7px;
+  }
+}
